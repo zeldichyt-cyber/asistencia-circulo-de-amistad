@@ -417,21 +417,18 @@
   }
 
   .history-member-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
+    display: block;
   }
 
   .history-counts {
     font-size: 0.8rem;
     font-weight: 700;
     white-space: nowrap;
+    margin-top: 4px;
   }
 
   .history-counts .ok { color: var(--green-text); }
-  .history-counts .bad { color: var(--red-text); margin-left: 8px; }
+  .history-counts .bad { color: var(--red-text); margin-left: 10px; }
 
   .history-absent-days {
     font-size: 0.75rem;
@@ -1190,8 +1187,8 @@
             <div class="history-member-top">
               <div class="member-name">${m.nombre}${statusTag}</div>
               <div class="history-counts">
-                <span class="ok">✓ Presente: ${m.presente}</span>
-                <span class="bad">✗ Ausente: ${m.ausente}</span>
+                <span class="ok">Presente: ${m.presente}</span>
+                <span class="bad">Ausente: ${m.ausente}</span>
               </div>
             </div>
             ${diasAusente ? `<div class="history-absent-days">Ausente: ${diasAusente}</div>` : ''}

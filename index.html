@@ -35,6 +35,75 @@
 
   .wrap { max-width: 640px; margin: 0 auto; }
 
+  /* ============== LOGIN ============== */
+  .login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  .login-box {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 380px;
+    padding: 2rem 1.75rem;
+    text-align: center;
+  }
+
+  .login-box h1 {
+    font-size: 1.2rem;
+    color: var(--brown);
+    margin-bottom: 0.2rem;
+  }
+
+  .login-box .sub {
+    font-size: 0.82rem;
+    color: var(--brown-soft);
+    margin-bottom: 1.5rem;
+  }
+
+  .login-box .field { margin-bottom: 1rem; text-align: left; }
+
+  .login-box label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #4a3a1a;
+    margin-bottom: 5px;
+  }
+
+  .login-box input {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid #e0d9c8;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: var(--brown);
+    background: #fdfcf8;
+    font-family: inherit;
+  }
+
+  .login-error {
+    display: none;
+    background: #fff3f3;
+    border: 1px solid #f5c0c0;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 0.8rem;
+    color: #b00;
+    margin-bottom: 1rem;
+  }
+
+  .login-error.show { display: block; }
+
+  /* ============== APP SHELL ============== */
+  #appShell { display: none; }
+  #appShell.show { display: block; }
+
   /* HEADER */
   .header {
     background: #fff;
@@ -44,6 +113,13 @@
     position: sticky;
     top: 0;
     z-index: 20;
+  }
+
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
   }
 
   .header h1 {
@@ -57,6 +133,19 @@
     font-size: 0.82rem;
     color: var(--brown-soft);
     margin-top: 2px;
+  }
+
+  .logout-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    border: none;
+    background: none;
+    color: var(--brown-soft);
+    font-size: 0.72rem;
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
   }
 
   /* TABS */
@@ -100,10 +189,23 @@
     flex-wrap: wrap;
   }
 
-  .toolbar input[type=date] {
+  .toolbar input[type=date],
+  .toolbar input[type=month] {
     border: 1.5px solid #e0d9c8;
     border-radius: 8px;
     padding: 8px 10px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: var(--brown);
+    background: #fff;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 120px;
+    border: 1.5px solid #e0d9c8;
+    border-radius: 8px;
+    padding: 8px 12px;
     font-family: inherit;
     font-size: 0.85rem;
     color: var(--brown);
@@ -122,6 +224,7 @@
     cursor: pointer;
     font-size: 1rem;
     color: var(--brown-soft);
+    flex-shrink: 0;
   }
 
   .icon-btn:active { transform: scale(0.95); }
@@ -142,6 +245,7 @@
   }
 
   .gold-btn:active { transform: scale(0.98); }
+  .gold-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
   /* MEMBER CARD */
   .member-card {
@@ -187,6 +291,19 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+  .status-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 20px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .status-tag.activo { background: var(--green-bg); color: var(--green-text); }
+  .status-tag.inactivo { background: #eee; color: #888; }
 
   .member-badge {
     display: inline-block;
@@ -290,60 +407,60 @@
     color: #7a5800;
   }
 
-  select.field-select {
-    width: 100%;
-    padding: 10px 13px;
-    border: 1.5px solid #e0d9c8;
-    border-radius: 8px;
-    font-size: 0.88rem;
-    color: var(--brown);
-    background: #fdfcf8;
-    font-family: inherit;
-    margin-bottom: 1rem;
-  }
-
-  .history-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  /* HISTORIAL ROW */
+  .history-member-row {
     background: #fff;
-    border-radius: 10px;
-    padding: 0.65rem 0.9rem;
-    margin-bottom: 0.5rem;
-    font-size: 0.88rem;
+    border-radius: 12px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    padding: 0.8rem 0.95rem;
+    margin-bottom: 0.6rem;
   }
 
-  .history-row .status-icon {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
+  .history-member-top {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .history-counts {
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .history-counts .ok { color: var(--green-text); }
+  .history-counts .bad { color: var(--red-text); margin-left: 8px; }
+
+  .history-absent-days {
     font-size: 0.75rem;
-    font-weight: 900;
-    flex-shrink: 0;
+    color: var(--red-text);
+    margin-top: 5px;
   }
 
-  .status-icon.si { background: var(--green-bg); color: var(--green-text); }
-  .status-icon.no { background: var(--red-bg); color: var(--red-text); }
-
-  .stats-row {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 1rem;
+  /* SAVE BAR (sticky) */
+  .save-bar {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(to top, var(--bg) 70%, transparent);
+    padding: 0.9rem 0 0.5rem;
+    margin-top: 0.5rem;
   }
 
-  .stat-box {
-    flex: 1;
-    background: #fff;
-    border-radius: 10px;
-    padding: 0.8rem;
+  .save-bar .gold-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 13px;
+    font-size: 0.92rem;
+  }
+
+  .unsaved-note {
     text-align: center;
+    font-size: 0.74rem;
+    color: var(--amber-text);
+    margin-bottom: 6px;
   }
-
-  .stat-box .num { font-size: 1.3rem; font-weight: 800; color: var(--brown); }
-  .stat-box .label { font-size: 0.68rem; color: var(--brown-soft); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
 
   /* MODAL */
   .modal-overlay {
@@ -379,6 +496,13 @@
     margin-bottom: 1.1rem;
   }
 
+  .modal-box p.modal-desc {
+    font-size: 0.84rem;
+    color: var(--brown-soft);
+    margin-bottom: 1rem;
+    line-height: 1.4;
+  }
+
   .field { margin-bottom: 1rem; }
 
   .field label {
@@ -389,7 +513,8 @@
     margin-bottom: 5px;
   }
 
-  .field input[type=text] {
+  .field input[type=text],
+  .field textarea {
     width: 100%;
     padding: 10px 13px;
     border: 1.5px solid #e0d9c8;
@@ -398,6 +523,7 @@
     color: var(--brown);
     background: #fdfcf8;
     font-family: inherit;
+    resize: vertical;
   }
 
   .photo-upload {
@@ -452,6 +578,7 @@
   .btn-cancel { background: var(--bg); color: var(--brown-soft); }
   .btn-save { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); color: #3d2b00; }
   .btn-save:disabled { opacity: 0.6; }
+  .btn-danger { background: var(--red); color: #fff; }
 
   .toast {
     position: fixed;
@@ -467,6 +594,8 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s;
+    max-width: 90%;
+    text-align: center;
   }
 
   .toast.show { opacity: 1; }
@@ -475,54 +604,76 @@
 </head>
 <body>
 
-<div class="wrap">
-  <div class="header">
+<!-- ============== LOGIN ============== -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
     <h1>Diseñados para Brillar</h1>
-    <div class="sub">Asistencia · Círculo de Amistad</div>
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="asistencia">Asistencia</button>
-      <button class="tab-btn" data-tab="miembros">Miembros</button>
-      <button class="tab-btn" data-tab="historial">Historial</button>
+    <div class="sub">Acceso del líder · Círculo de Amistad</div>
+    <div class="login-error" id="loginError">Usuario o contraseña incorrectos.</div>
+    <div class="field">
+      <label>Usuario</label>
+      <input type="text" id="loginUser" autocomplete="username" />
     </div>
-  </div>
-
-  <!-- ASISTENCIA -->
-  <div class="section active" id="tab-asistencia">
-    <div class="toolbar">
-      <input type="date" id="fechaAsistencia" />
-      <button class="icon-btn" id="refreshAsistencia" title="Actualizar">↻</button>
+    <div class="field">
+      <label>Contraseña</label>
+      <input type="password" id="loginPass" autocomplete="current-password" />
     </div>
-    <div id="listaAsistencia"><div class="loading-state">Cargando miembros...</div></div>
+    <button class="gold-btn" id="loginBtn" style="width:100%; justify-content:center;">Entrar</button>
   </div>
+</div>
 
-  <!-- MIEMBROS -->
-  <div class="section" id="tab-miembros">
-    <div class="toolbar">
-      <div class="segmented" style="margin-bottom:0; flex:1;">
-        <button class="seg-miembros active" data-filter="activos">Activos</button>
-        <button class="seg-miembros" data-filter="inactivos">Inactivos</button>
+<!-- ============== APP ============== -->
+<div id="appShell">
+  <div class="wrap">
+    <div class="header">
+      <div class="header-row">
+        <div>
+          <h1>Diseñados para Brillar</h1>
+          <div class="sub">Asistencia · Círculo de Amistad</div>
+        </div>
+        <button class="logout-btn" id="logoutBtn">Cerrar sesión</button>
       </div>
-      <button class="icon-btn" id="refreshMiembros" title="Actualizar">↻</button>
-    </div>
-    <button class="gold-btn" id="btnAgregarMiembro" style="width:100%; justify-content:center; margin-bottom:1rem;">＋ Agregar miembro</button>
-    <div id="listaMiembros"><div class="loading-state">Cargando...</div></div>
-  </div>
-
-  <!-- HISTORIAL -->
-  <div class="section" id="tab-historial">
-    <div class="segmented">
-      <button class="seg-historial active" data-mode="fecha">Por fecha</button>
-      <button class="seg-historial" data-mode="persona">Por persona</button>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="asistencia">Asistencia</button>
+        <button class="tab-btn" data-tab="miembros">Miembros</button>
+        <button class="tab-btn" data-tab="historial">Historial</button>
+      </div>
     </div>
 
-    <div id="historial-fecha-box">
-      <select class="field-select" id="selectFecha"><option>Cargando fechas...</option></select>
-      <div id="listaHistorialFecha"></div>
+    <!-- ASISTENCIA -->
+    <div class="section active" id="tab-asistencia">
+      <div class="toolbar">
+        <input type="date" id="fechaAsistencia" />
+        <input type="text" class="search-input" id="buscarAsistencia" placeholder="Buscar por nombre..." />
+        <button class="icon-btn" id="refreshAsistencia" title="Actualizar">↻</button>
+      </div>
+      <div id="listaAsistencia"><div class="loading-state">Cargando miembros...</div></div>
+      <div class="save-bar" id="saveBar" style="display:none;">
+        <div class="unsaved-note" id="unsavedNote" style="display:none;">Tienes cambios sin guardar</div>
+        <button class="gold-btn" id="btnGuardarAsistencia">💾 Guardar cambios</button>
+      </div>
     </div>
 
-    <div id="historial-persona-box" style="display:none;">
-      <select class="field-select" id="selectPersona"><option>Cargando miembros...</option></select>
-      <div id="listaHistorialPersona"></div>
+    <!-- MIEMBROS -->
+    <div class="section" id="tab-miembros">
+      <button class="gold-btn" id="btnAgregarMiembro" style="width:100%; justify-content:center; margin-bottom:1rem;">＋ Agregar miembro</button>
+      <div class="toolbar">
+        <div class="segmented" style="margin-bottom:0; flex:1;">
+          <button class="seg-miembros active" data-filter="activos">Activos</button>
+          <button class="seg-miembros" data-filter="inactivos">Inactivos</button>
+        </div>
+        <button class="icon-btn" id="refreshMiembros" title="Actualizar">↻</button>
+      </div>
+      <div id="listaMiembros"><div class="loading-state">Cargando...</div></div>
+    </div>
+
+    <!-- HISTORIAL -->
+    <div class="section" id="tab-historial">
+      <div class="toolbar">
+        <input type="month" id="mesHistorial" style="flex:1;" />
+        <button class="icon-btn" id="refreshHistorial" title="Actualizar">↻</button>
+      </div>
+      <div id="listaHistorial"><div class="loading-state">Cargando...</div></div>
     </div>
   </div>
 </div>
@@ -552,23 +703,88 @@
   </div>
 </div>
 
+<!-- MODAL comentario al desactivar -->
+<div class="modal-overlay" id="deactivateModal">
+  <div class="modal-box">
+    <h2>Desactivar miembro</h2>
+    <p class="modal-desc" id="deactivateDesc">¿Por qué <strong id="deactivateNombre"></strong> deja el círculo? (opcional)</p>
+    <div class="field">
+      <label>Comentario</label>
+      <textarea id="deactivateComentario" rows="3" placeholder="Ej: Se cambió a otro círculo, ya no continúa, etc."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="deactivateCancelBtn">Cancelar</button>
+      <button class="btn-save" id="deactivateConfirmBtn">Desactivar</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
   // ============== CONFIGURACIÓN ==============
-  // Reemplaza esto con la URL de tu Apps Script publicado (ver instrucciones)
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyUS1Rb27COr1PiTsFHP-mQ2q_v9Ne-rnBm4lEi4e0ZbND1Fdqf6jEaPrCnvQH0Ijmq/exec';
+  const SCRIPT_URL = 'PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT';
+  const AUTH_USER = 'circulodpb';
+  const AUTH_PASS = 'mateo2237';
+  const AUTH_STORAGE_KEY = 'dpb_asistencia_auth';
 
   // ============== ESTADO ==============
-  let currentMembers = [];      // miembros activos con estado de hoy (tab asistencia)
-  let allMembersCache = [];     // todos los miembros (tab miembros / historial persona)
+  let currentMembers = [];      // miembros activos con estado de hoy + cambios locales (tab asistencia)
+  let allMembersCache = [];     // todos los miembros (tab miembros)
   let editingMemberId = null;
+  let deactivatingMemberId = null;
   let pendingPhoto = null;      // {base64, mimeType}
+  let hasUnsavedChanges = false;
+
+  // ============== LOGIN ==============
+  function isLoggedIn() {
+    return localStorage.getItem(AUTH_STORAGE_KEY) === 'ok';
+  }
+
+  function showApp() {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('appShell').classList.add('show');
+    loadAsistencia();
+  }
+
+  function showLogin() {
+    document.getElementById('appShell').classList.remove('show');
+    document.getElementById('loginScreen').style.display = 'flex';
+  }
+
+  document.getElementById('loginBtn').addEventListener('click', doLogin);
+  document.getElementById('loginPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+  document.getElementById('loginUser').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+
+  function doLogin() {
+    const u = document.getElementById('loginUser').value.trim();
+    const p = document.getElementById('loginPass').value;
+    const errBox = document.getElementById('loginError');
+    if (u === AUTH_USER && p === AUTH_PASS) {
+      localStorage.setItem(AUTH_STORAGE_KEY, 'ok');
+      errBox.classList.remove('show');
+      showApp();
+    } else {
+      errBox.classList.add('show');
+    }
+  }
+
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+    showLogin();
+  });
+
+  if (isLoggedIn()) showApp(); else showLogin();
 
   // ============== HELPERS ==============
   function todayStr() {
     const d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function thisMonthStr() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
   }
 
   function initials(name) {
@@ -582,27 +798,27 @@
     setTimeout(() => { t.className = 'toast'; }, 2600);
   }
 
-  function formatFechaBonita(fechaStr) {
-    const [y, m, d] = fechaStr.split('-');
-    const meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-    return `${parseInt(d)} ${meses[parseInt(m) - 1]} ${y}`;
-  }
-
   async function apiGet(action, params) {
     const url = new URL(SCRIPT_URL);
     url.searchParams.set('action', action);
+    url.searchParams.set('u', AUTH_USER);
+    url.searchParams.set('p', AUTH_PASS);
     for (const k in (params || {})) url.searchParams.set(k, params[k]);
     const res = await fetch(url.toString());
-    return res.json();
+    const data = await res.json();
+    if (data && data.error === 'No autorizado') { localStorage.removeItem(AUTH_STORAGE_KEY); showLogin(); }
+    return data;
   }
 
   async function apiPost(body) {
     const res = await fetch(SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(body)
+      body: JSON.stringify({ ...body, u: AUTH_USER, p: AUTH_PASS })
     });
-    return res.json();
+    const data = await res.json();
+    if (data && data.error === 'No autorizado') { localStorage.removeItem(AUTH_STORAGE_KEY); showLogin(); }
+    return data;
   }
 
   function renderPhoto(member, sizeClass) {
@@ -615,6 +831,11 @@
   // ============== TABS ==============
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (hasUnsavedChanges && btn.dataset.tab !== 'asistencia') {
+        if (!confirm('Tienes cambios de asistencia sin guardar. ¿Salir igual sin guardarlos?')) return;
+        hasUnsavedChanges = false;
+        updateSaveBar();
+      }
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       btn.classList.add('active');
@@ -627,16 +848,19 @@
   // ============== TAB: ASISTENCIA ==============
   const fechaInput = document.getElementById('fechaAsistencia');
   fechaInput.value = todayStr();
-  fechaInput.addEventListener('change', loadAsistencia);
-  document.getElementById('refreshAsistencia').addEventListener('click', loadAsistencia);
+  fechaInput.addEventListener('change', () => { hasUnsavedChanges = false; loadAsistencia(); });
+  document.getElementById('refreshAsistencia').addEventListener('click', () => { hasUnsavedChanges = false; loadAsistencia(); });
+  document.getElementById('buscarAsistencia').addEventListener('input', renderAsistencia);
 
   async function loadAsistencia() {
     const lista = document.getElementById('listaAsistencia');
     lista.innerHTML = '<div class="loading-state">Cargando miembros...</div>';
+    document.getElementById('saveBar').style.display = 'none';
     try {
       const data = await apiGet('list', { fecha: fechaInput.value });
-      currentMembers = data.members || [];
+      currentMembers = (data.members || []).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
       renderAsistencia();
+      document.getElementById('saveBar').style.display = currentMembers.length ? 'block' : 'none';
     } catch (err) {
       lista.innerHTML = '<div class="empty-state">No se pudo cargar la lista. Verifica tu conexión.</div>';
     }
@@ -644,11 +868,19 @@
 
   function renderAsistencia() {
     const lista = document.getElementById('listaAsistencia');
+    const filtro = document.getElementById('buscarAsistencia').value.trim().toLowerCase();
+    const visibles = filtro ? currentMembers.filter(m => m.nombre.toLowerCase().includes(filtro)) : currentMembers;
+
     if (currentMembers.length === 0) {
       lista.innerHTML = '<div class="empty-state">Aún no hay miembros activos.<br>Agrega el primero en la pestaña "Miembros".</div>';
       return;
     }
-    lista.innerHTML = currentMembers.map(m => {
+    if (visibles.length === 0) {
+      lista.innerHTML = '<div class="empty-state">Ningún nombre coincide con tu búsqueda.</div>';
+      return;
+    }
+
+    lista.innerHTML = visibles.map(m => {
       let alertClass = '';
       let badge = '';
       if (m.faltasMes >= 3) { alertClass = 'alert-red'; badge = `<span class="member-badge">${m.faltasMes} faltas este mes</span>`; }
@@ -675,34 +907,47 @@
     }).join('');
 
     lista.querySelectorAll('.mark-btn').forEach(btn => {
-      btn.addEventListener('click', () => markAttendance(btn.dataset.id, btn.dataset.val));
+      btn.addEventListener('click', () => markLocal(btn.dataset.id, btn.dataset.val));
     });
   }
 
-  async function markAttendance(id, presente) {
+  function markLocal(id, presente) {
     const member = currentMembers.find(m => m.id === id);
     if (!member) return;
-    const prevEstado = member.presenteHoy;
-    const prevFaltas = member.faltasMes;
-
-    // actualización optimista en pantalla
     member.presenteHoy = presente;
-    if (fechaInput.value.substring(0, 7) === todayStr().substring(0, 7) || true) {
-      if (prevEstado === 'No' && presente !== 'No') member.faltasMes = Math.max(0, member.faltasMes - 1);
-      else if (prevEstado !== 'No' && presente === 'No') member.faltasMes = member.faltasMes + 1;
-    }
+    hasUnsavedChanges = true;
+    updateSaveBar();
     renderAsistencia();
-
-    try {
-      const res = await apiPost({ action: 'markAttendance', id, fecha: fechaInput.value, presente });
-      if (res.error) throw new Error(res.error);
-    } catch (err) {
-      member.presenteHoy = prevEstado;
-      member.faltasMes = prevFaltas;
-      renderAsistencia();
-      showToast('No se pudo guardar. Intenta de nuevo.', true);
-    }
   }
+
+  function updateSaveBar() {
+    document.getElementById('unsavedNote').style.display = hasUnsavedChanges ? 'block' : 'none';
+  }
+
+  document.getElementById('btnGuardarAsistencia').addEventListener('click', async () => {
+    const btn = document.getElementById('btnGuardarAsistencia');
+    const registros = currentMembers
+      .filter(m => m.presenteHoy === 'Sí' || m.presenteHoy === 'No')
+      .map(m => ({ id: m.id, presente: m.presenteHoy }));
+
+    if (registros.length === 0) { showToast('No hay nada que guardar todavía.', true); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Guardando...';
+    try {
+      const res = await apiPost({ action: 'saveAttendanceBatch', fecha: fechaInput.value, registros });
+      if (res.error) throw new Error(res.error);
+      hasUnsavedChanges = false;
+      updateSaveBar();
+      showToast('Asistencia guardada correctamente.');
+      loadAsistencia();
+    } catch (err) {
+      showToast('No se pudo guardar. Intenta de nuevo.', true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '💾 Guardar cambios';
+    }
+  });
 
   // ============== TAB: MIEMBROS ==============
   let miembrosFiltro = 'activos';
@@ -719,14 +964,12 @@
   document.getElementById('refreshMiembros').addEventListener('click', loadMiembrosTab);
   document.getElementById('btnAgregarMiembro').addEventListener('click', () => openMemberModal(null));
 
-  let miembrosLoaded = false;
   async function loadMiembrosTab() {
     const lista = document.getElementById('listaMiembros');
     lista.innerHTML = '<div class="loading-state">Cargando...</div>';
     try {
       const data = await apiGet('allMembers');
-      allMembersCache = data.members || [];
-      miembrosLoaded = true;
+      allMembersCache = (data.members || []).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
       renderMiembros();
     } catch (err) {
       lista.innerHTML = '<div class="empty-state">No se pudo cargar la lista.</div>';
@@ -752,7 +995,8 @@
           <button class="text-btn" data-action="editar" data-id="${m.id}">Editar</button>
           ${m.activo
             ? `<button class="text-btn danger" data-action="desactivar" data-id="${m.id}">Desactivar</button>`
-            : `<button class="text-btn positive" data-action="reactivar" data-id="${m.id}">Reactivar</button>`}
+            : `<button class="text-btn positive" data-action="reactivar" data-id="${m.id}">Reactivar</button>
+               <button class="text-btn danger" data-action="eliminar" data-id="${m.id}">Eliminar definitivamente</button>`}
         </div>
       </div>
     `).join('');
@@ -761,20 +1005,39 @@
       const m = allMembersCache.find(x => x.id === b.dataset.id);
       openMemberModal(m);
     }));
-    lista.querySelectorAll('[data-action="desactivar"]').forEach(b => b.addEventListener('click', () => toggleActivo(b.dataset.id, false)));
+    lista.querySelectorAll('[data-action="desactivar"]').forEach(b => b.addEventListener('click', () => {
+      const m = allMembersCache.find(x => x.id === b.dataset.id);
+      openDeactivateModal(m);
+    }));
     lista.querySelectorAll('[data-action="reactivar"]').forEach(b => b.addEventListener('click', () => toggleActivo(b.dataset.id, true)));
+    lista.querySelectorAll('[data-action="eliminar"]').forEach(b => b.addEventListener('click', () => deleteMemberPermanently(b.dataset.id)));
   }
 
   async function toggleActivo(id, activo) {
     try {
-      const res = await apiPost({ action: activo ? 'reactivateMember' : 'deactivateMember', id });
+      const res = await apiPost({ action: 'reactivateMember', id });
       if (res.error) throw new Error(res.error);
       const m = allMembersCache.find(x => x.id === id);
       if (m) m.activo = activo;
       renderMiembros();
-      showToast(activo ? 'Miembro reactivado' : 'Miembro desactivado');
+      showToast('Miembro reactivado');
     } catch (err) {
       showToast('No se pudo actualizar. Intenta de nuevo.', true);
+    }
+  }
+
+  async function deleteMemberPermanently(id) {
+    const m = allMembersCache.find(x => x.id === id);
+    if (!m) return;
+    if (!confirm(`¿Seguro que quieres eliminar a ${m.nombre} definitivamente? Esta acción no se puede deshacer.`)) return;
+    try {
+      const res = await apiPost({ action: 'deleteMemberPermanently', id });
+      if (res.error) throw new Error(res.error);
+      allMembersCache = allMembersCache.filter(x => x.id !== id);
+      renderMiembros();
+      showToast('Miembro eliminado definitivamente.');
+    } catch (err) {
+      showToast('No se pudo eliminar. Intenta de nuevo.', true);
     }
   }
 
@@ -868,90 +1131,77 @@
     }
   });
 
-  // ============== TAB: HISTORIAL ==============
-  let historialModo = 'fecha';
-  document.querySelectorAll('.seg-historial').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.seg-historial').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      historialModo = btn.dataset.mode;
-      document.getElementById('historial-fecha-box').style.display = historialModo === 'fecha' ? 'block' : 'none';
-      document.getElementById('historial-persona-box').style.display = historialModo === 'persona' ? 'block' : 'none';
-    });
+  // ===== Modal desactivar con comentario =====
+  const deactivateModal = document.getElementById('deactivateModal');
+  const deactivateComentario = document.getElementById('deactivateComentario');
+
+  function openDeactivateModal(member) {
+    deactivatingMemberId = member.id;
+    deactivateComentario.value = '';
+    document.getElementById('deactivateNombre').textContent = member.nombre;
+    deactivateModal.classList.add('show');
+  }
+
+  document.getElementById('deactivateCancelBtn').addEventListener('click', () => deactivateModal.classList.remove('show'));
+
+  document.getElementById('deactivateConfirmBtn').addEventListener('click', async () => {
+    const btn = document.getElementById('deactivateConfirmBtn');
+    btn.disabled = true;
+    btn.textContent = 'Guardando...';
+    try {
+      const res = await apiPost({
+        action: 'deactivateMember',
+        id: deactivatingMemberId,
+        comentario: deactivateComentario.value.trim()
+      });
+      if (res.error) throw new Error(res.error);
+      const m = allMembersCache.find(x => x.id === deactivatingMemberId);
+      if (m) m.activo = false;
+      deactivateModal.classList.remove('show');
+      renderMiembros();
+      showToast('Miembro desactivado.');
+    } catch (err) {
+      showToast('No se pudo desactivar. Intenta de nuevo.', true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Desactivar';
+    }
   });
 
-  let historialLoaded = false;
+  // ============== TAB: HISTORIAL ==============
+  const mesHistorialInput = document.getElementById('mesHistorial');
+  mesHistorialInput.value = thisMonthStr();
+  mesHistorialInput.addEventListener('change', loadHistorialTab);
+  document.getElementById('refreshHistorial').addEventListener('click', loadHistorialTab);
+
   async function loadHistorialTab() {
-    if (historialLoaded) return;
-    historialLoaded = true;
+    const box = document.getElementById('listaHistorial');
+    box.innerHTML = '<div class="loading-state">Cargando...</div>';
     try {
-      const [datesData, membersData] = await Promise.all([apiGet('dates'), apiGet('allMembers')]);
-      const selectFecha = document.getElementById('selectFecha');
-      const fechas = datesData.fechas || [];
-      selectFecha.innerHTML = fechas.length
-        ? fechas.map(f => `<option value="${f}">${formatFechaBonita(f)}</option>`).join('')
-        : '<option value="">Sin registros aún</option>';
-      if (fechas.length) loadHistorialFecha(fechas[0]);
-      selectFecha.addEventListener('change', () => loadHistorialFecha(selectFecha.value));
+      const data = await apiGet('historyByMonth', { mes: mesHistorialInput.value });
+      const registros = (data.miembros || []).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+      if (!registros.length) { box.innerHTML = '<div class="empty-state">No hay miembros registrados todavía.</div>'; return; }
 
-      const selectPersona = document.getElementById('selectPersona');
-      const miembros = membersData.members || [];
-      selectPersona.innerHTML = miembros.length
-        ? miembros.map(m => `<option value="${m.id}">${m.nombre}${m.activo ? '' : ' (inactivo)'}</option>`).join('')
-        : '<option value="">Sin miembros aún</option>';
-      if (miembros.length) loadHistorialPersona(miembros[0].id);
-      selectPersona.addEventListener('change', () => loadHistorialPersona(selectPersona.value));
+      box.innerHTML = registros.map(m => {
+        const statusTag = `<span class="status-tag ${m.activo ? 'activo' : 'inactivo'}">${m.activo ? 'Activo' : 'Inactivo'}</span>`;
+        const diasAusente = (m.diasAusente || []).join(', ');
+        return `
+          <div class="history-member-row">
+            <div class="history-member-top">
+              <div class="member-name">${m.nombre}${statusTag}</div>
+              <div class="history-counts">
+                <span class="ok">✓ Presente: ${m.presente}</span>
+                <span class="bad">✗ Ausente: ${m.ausente}</span>
+              </div>
+            </div>
+            ${diasAusente ? `<div class="history-absent-days">Ausente: ${diasAusente}</div>` : ''}
+          </div>
+        `;
+      }).join('');
     } catch (err) {
-      showToast('No se pudo cargar el historial.', true);
+      box.innerHTML = '<div class="empty-state">No se pudo cargar el historial.</div>';
     }
   }
-
-  async function loadHistorialFecha(fecha) {
-    const box = document.getElementById('listaHistorialFecha');
-    if (!fecha) { box.innerHTML = ''; return; }
-    box.innerHTML = '<div class="loading-state">Cargando...</div>';
-    const data = await apiGet('historyByDate', { fecha });
-    const registros = data.registros || [];
-    if (!registros.length) { box.innerHTML = '<div class="empty-state">Sin registros para esta fecha.</div>'; return; }
-    box.innerHTML = registros.map(r => `
-      <div class="history-row">
-        <span class="status-icon ${r.presente === 'Sí' ? 'si' : 'no'}">${r.presente === 'Sí' ? '✓' : '✗'}</span>
-        <span>${r.nombre}</span>
-      </div>
-    `).join('');
-  }
-
-  async function loadHistorialPersona(id) {
-    const box = document.getElementById('listaHistorialPersona');
-    if (!id) { box.innerHTML = ''; return; }
-    box.innerHTML = '<div class="loading-state">Cargando...</div>';
-    const data = await apiGet('historyByMember', { id });
-    const registros = data.registros || [];
-    const totalPresentes = registros.filter(r => r.presente === 'Sí').length;
-    const totalAusencias = registros.filter(r => r.presente === 'No').length;
-
-    let html = `
-      <div class="stats-row">
-        <div class="stat-box"><div class="num">${totalPresentes}</div><div class="label">Presente</div></div>
-        <div class="stat-box"><div class="num">${totalAusencias}</div><div class="label">Ausente</div></div>
-        <div class="stat-box"><div class="num">${data.faltasMes || 0}</div><div class="label">Faltas este mes</div></div>
-      </div>
-    `;
-    if (!registros.length) {
-      html += '<div class="empty-state">Sin registros todavía.</div>';
-    } else {
-      html += registros.slice().reverse().map(r => `
-        <div class="history-row">
-          <span class="status-icon ${r.presente === 'Sí' ? 'si' : 'no'}">${r.presente === 'Sí' ? '✓' : '✗'}</span>
-          <span>${formatFechaBonita(r.fecha)}</span>
-        </div>
-      `).join('');
-    }
-    box.innerHTML = html;
-  }
-
-  // ============== INICIO ==============
-  loadAsistencia();
 </script>
 
 </body>

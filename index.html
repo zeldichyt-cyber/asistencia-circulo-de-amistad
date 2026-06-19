@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Asistencia — Diseñados para Brillar</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #fdf3d8;
+    --brown: #2c2416;
+    --brown-soft: #5a4a2a;
+    --bg: #f5f4f0;
+    --green: #4caf50;
+    --green-bg: #e3f6e3;
+    --green-text: #2e7d32;
+    --red: #e05252;
+    --red-bg: #fde2e2;
+    --red-text: #b71c1c;
+    --amber: #e8c349;
+    --amber-bg: #fff8e1;
+    --amber-text: #8a6d00;
+  }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--brown);
+    min-height: 100vh;
+    padding-bottom: 2rem;
+  }
+
+  .wrap { max-width: 640px; margin: 0 auto; }
+
+  /* HEADER */
+  .header {
+    background: #fff;
+    border-bottom: 1px solid #f0ede4;
+    padding: 1.25rem 1.25rem 0.9rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .header h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--brown);
+    letter-spacing: 0.02em;
+  }
+
+  .header .sub {
+    font-size: 0.82rem;
+    color: var(--brown-soft);
+    margin-top: 2px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-top: 0.9rem;
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 4px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 9px 6px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--brown-soft);
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: #3d2b00;
+  }
+
+  /* SECTIONS */
+  .section { display: none; padding: 1rem 1.1rem 0; }
+  .section.active { display: block; }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 0.9rem;
+    flex-wrap: wrap;
+  }
+
+  .toolbar input[type=date] {
+    border: 1.5px solid #e0d9c8;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: var(--brown);
+    background: #fff;
+  }
+
+  .icon-btn {
+    border: 1.5px solid #e0d9c8;
+    background: #fff;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--brown-soft);
+  }
+
+  .icon-btn:active { transform: scale(0.95); }
+
+  .gold-btn {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: #3d2b00;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .gold-btn:active { transform: scale(0.98); }
+
+  /* MEMBER CARD */
+  .member-card {
+    background: #fff;
+    border-radius: 12px;
+    border-left: 5px solid transparent;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    padding: 0.85rem 0.95rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .member-card.alert-yellow { background: var(--amber-bg); border-left-color: var(--amber); }
+  .member-card.alert-red { background: var(--red-bg); border-left-color: var(--red); }
+
+  .member-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .member-photo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .member-info { flex: 1; min-width: 0; }
+
+  .member-name {
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: var(--brown);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .member-badge {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 20px;
+  }
+
+  .alert-yellow .member-badge { background: var(--amber); color: #5c4400; }
+  .alert-red .member-badge { background: var(--red); color: #fff; }
+
+  .member-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 0.7rem;
+  }
+
+  .mark-btn {
+    flex: 1;
+    padding: 10px 4px;
+    border-radius: 9px;
+    border: 1.5px solid #e0d9c8;
+    background: #fdfcf8;
+    color: #999;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .mark-btn.presente.selected { background: var(--green-bg); border-color: var(--green); color: var(--green-text); }
+  .mark-btn.ausente.selected { background: var(--red-bg); border-color: var(--red); color: var(--red-text); }
+
+  .member-extra {
+    display: flex;
+    gap: 8px;
+    margin-top: 0.6rem;
+    justify-content: flex-end;
+  }
+
+  .text-btn {
+    border: none;
+    background: none;
+    color: var(--brown-soft);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: underline;
+  }
+
+  .text-btn.danger { color: var(--red-text); }
+  .text-btn.positive { color: var(--green-text); }
+
+  .empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #999;
+    font-size: 0.88rem;
+  }
+
+  .loading-state {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--brown-soft);
+    font-size: 0.85rem;
+  }
+
+  /* SEGMENTED */
+  .segmented {
+    display: flex;
+    gap: 6px;
+    background: #fff;
+    border: 1.5px solid #e0d9c8;
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 1rem;
+  }
+
+  .segmented button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--brown-soft);
+    cursor: pointer;
+  }
+
+  .segmented button.active {
+    background: var(--gold-pale);
+    color: #7a5800;
+  }
+
+  select.field-select {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1.5px solid #e0d9c8;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: var(--brown);
+    background: #fdfcf8;
+    font-family: inherit;
+    margin-bottom: 1rem;
+  }
+
+  .history-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.88rem;
+  }
+
+  .history-row .status-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .status-icon.si { background: var(--green-bg); color: var(--green-text); }
+  .status-icon.no { background: var(--red-bg); color: var(--red-text); }
+
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .stat-box {
+    flex: 1;
+    background: #fff;
+    border-radius: 10px;
+    padding: 0.8rem;
+    text-align: center;
+  }
+
+  .stat-box .num { font-size: 1.3rem; font-weight: 800; color: var(--brown); }
+  .stat-box .label { font-size: 0.68rem; color: var(--brown-soft); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 100;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal-overlay.show { display: flex; }
+
+  .modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 18px 18px 0 0;
+    padding: 1.5rem 1.5rem 2rem;
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+
+  @media (min-width: 540px) {
+    .modal-overlay { align-items: center; }
+    .modal-box { border-radius: 18px; }
+  }
+
+  .modal-box h2 {
+    font-size: 1.1rem;
+    color: var(--brown);
+    margin-bottom: 1.1rem;
+  }
+
+  .field { margin-bottom: 1rem; }
+
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #4a3a1a;
+    margin-bottom: 5px;
+  }
+
+  .field input[type=text] {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1.5px solid #e0d9c8;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--brown);
+    background: #fdfcf8;
+    font-family: inherit;
+  }
+
+  .photo-upload {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .photo-preview {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--bg);
+    border: 1.5px dashed #d8cfb8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b0a888;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .file-label {
+    border: 1.5px solid #e0d9c8;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--brown-soft);
+    cursor: pointer;
+    background: #fdfcf8;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.3rem;
+  }
+
+  .modal-actions button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+  }
+
+  .btn-cancel { background: var(--bg); color: var(--brown-soft); }
+  .btn-save { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); color: #3d2b00; }
+  .btn-save:disabled { opacity: 0.6; }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--brown);
+    color: #fff;
+    padding: 11px 20px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .toast.show { opacity: 1; }
+  .toast.error-toast { background: #b00; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>Diseñados para Brillar</h1>
+    <div class="sub">Asistencia · Círculo de Amistad</div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="asistencia">Asistencia</button>
+      <button class="tab-btn" data-tab="miembros">Miembros</button>
+      <button class="tab-btn" data-tab="historial">Historial</button>
+    </div>
+  </div>
+
+  <!-- ASISTENCIA -->
+  <div class="section active" id="tab-asistencia">
+    <div class="toolbar">
+      <input type="date" id="fechaAsistencia" />
+      <button class="icon-btn" id="refreshAsistencia" title="Actualizar">↻</button>
+    </div>
+    <div id="listaAsistencia"><div class="loading-state">Cargando miembros...</div></div>
+  </div>
+
+  <!-- MIEMBROS -->
+  <div class="section" id="tab-miembros">
+    <div class="toolbar">
+      <div class="segmented" style="margin-bottom:0; flex:1;">
+        <button class="seg-miembros active" data-filter="activos">Activos</button>
+        <button class="seg-miembros" data-filter="inactivos">Inactivos</button>
+      </div>
+      <button class="icon-btn" id="refreshMiembros" title="Actualizar">↻</button>
+    </div>
+    <button class="gold-btn" id="btnAgregarMiembro" style="width:100%; justify-content:center; margin-bottom:1rem;">＋ Agregar miembro</button>
+    <div id="listaMiembros"><div class="loading-state">Cargando...</div></div>
+  </div>
+
+  <!-- HISTORIAL -->
+  <div class="section" id="tab-historial">
+    <div class="segmented">
+      <button class="seg-historial active" data-mode="fecha">Por fecha</button>
+      <button class="seg-historial" data-mode="persona">Por persona</button>
+    </div>
+
+    <div id="historial-fecha-box">
+      <select class="field-select" id="selectFecha"><option>Cargando fechas...</option></select>
+      <div id="listaHistorialFecha"></div>
+    </div>
+
+    <div id="historial-persona-box" style="display:none;">
+      <select class="field-select" id="selectPersona"><option>Cargando miembros...</option></select>
+      <div id="listaHistorialPersona"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL agregar/editar miembro -->
+<div class="modal-overlay" id="memberModal">
+  <div class="modal-box">
+    <h2 id="memberModalTitle">Agregar miembro</h2>
+    <div class="field">
+      <label>Nombre completo</label>
+      <input type="text" id="memberNombre" placeholder="Ej: María López" />
+    </div>
+    <div class="field">
+      <label>Foto (opcional)</label>
+      <div class="photo-upload">
+        <img class="photo-preview" id="memberFotoPreview" />
+        <label class="file-label">
+          Elegir foto
+          <input type="file" accept="image/*" id="memberFotoInput" style="display:none;" />
+        </label>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="memberCancelBtn">Cancelar</button>
+      <button class="btn-save" id="memberSaveBtn">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ============== CONFIGURACIÓN ==============
+  // Reemplaza esto con la URL de tu Apps Script publicado (ver instrucciones)
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyUS1Rb27COr1PiTsFHP-mQ2q_v9Ne-rnBm4lEi4e0ZbND1Fdqf6jEaPrCnvQH0Ijmq/exec';
+
+  // ============== ESTADO ==============
+  let currentMembers = [];      // miembros activos con estado de hoy (tab asistencia)
+  let allMembersCache = [];     // todos los miembros (tab miembros / historial persona)
+  let editingMemberId = null;
+  let pendingPhoto = null;      // {base64, mimeType}
+
+  // ============== HELPERS ==============
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function initials(name) {
+    return (name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  }
+
+  function showToast(msg, isError) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (isError ? ' error-toast' : '');
+    setTimeout(() => { t.className = 'toast'; }, 2600);
+  }
+
+  function formatFechaBonita(fechaStr) {
+    const [y, m, d] = fechaStr.split('-');
+    const meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    return `${parseInt(d)} ${meses[parseInt(m) - 1]} ${y}`;
+  }
+
+  async function apiGet(action, params) {
+    const url = new URL(SCRIPT_URL);
+    url.searchParams.set('action', action);
+    for (const k in (params || {})) url.searchParams.set(k, params[k]);
+    const res = await fetch(url.toString());
+    return res.json();
+  }
+
+  async function apiPost(body) {
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    });
+    return res.json();
+  }
+
+  function renderPhoto(member, sizeClass) {
+    if (member.fotoUrl) {
+      return `<img class="member-photo ${sizeClass||''}" src="${member.fotoUrl}" alt="${member.nombre}" />`;
+    }
+    return `<div class="member-photo ${sizeClass||''}">${initials(member.nombre)}</div>`;
+  }
+
+  // ============== TABS ==============
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'miembros') loadMiembrosTab();
+      if (btn.dataset.tab === 'historial') loadHistorialTab();
+    });
+  });
+
+  // ============== TAB: ASISTENCIA ==============
+  const fechaInput = document.getElementById('fechaAsistencia');
+  fechaInput.value = todayStr();
+  fechaInput.addEventListener('change', loadAsistencia);
+  document.getElementById('refreshAsistencia').addEventListener('click', loadAsistencia);
+
+  async function loadAsistencia() {
+    const lista = document.getElementById('listaAsistencia');
+    lista.innerHTML = '<div class="loading-state">Cargando miembros...</div>';
+    try {
+      const data = await apiGet('list', { fecha: fechaInput.value });
+      currentMembers = data.members || [];
+      renderAsistencia();
+    } catch (err) {
+      lista.innerHTML = '<div class="empty-state">No se pudo cargar la lista. Verifica tu conexión.</div>';
+    }
+  }
+
+  function renderAsistencia() {
+    const lista = document.getElementById('listaAsistencia');
+    if (currentMembers.length === 0) {
+      lista.innerHTML = '<div class="empty-state">Aún no hay miembros activos.<br>Agrega el primero en la pestaña "Miembros".</div>';
+      return;
+    }
+    lista.innerHTML = currentMembers.map(m => {
+      let alertClass = '';
+      let badge = '';
+      if (m.faltasMes >= 3) { alertClass = 'alert-red'; badge = `<span class="member-badge">${m.faltasMes} faltas este mes</span>`; }
+      else if (m.faltasMes === 2) { alertClass = 'alert-yellow'; badge = `<span class="member-badge">${m.faltasMes} faltas este mes</span>`; }
+
+      const presenteSel = m.presenteHoy === 'Sí' ? 'selected' : '';
+      const ausenteSel = m.presenteHoy === 'No' ? 'selected' : '';
+
+      return `
+        <div class="member-card ${alertClass}" data-id="${m.id}">
+          <div class="member-top">
+            ${renderPhoto(m)}
+            <div class="member-info">
+              <div class="member-name">${m.nombre}</div>
+              ${badge}
+            </div>
+          </div>
+          <div class="member-actions">
+            <button class="mark-btn presente ${presenteSel}" data-id="${m.id}" data-val="Sí">✓ Presente</button>
+            <button class="mark-btn ausente ${ausenteSel}" data-id="${m.id}" data-val="No">✗ Ausente</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    lista.querySelectorAll('.mark-btn').forEach(btn => {
+      btn.addEventListener('click', () => markAttendance(btn.dataset.id, btn.dataset.val));
+    });
+  }
+
+  async function markAttendance(id, presente) {
+    const member = currentMembers.find(m => m.id === id);
+    if (!member) return;
+    const prevEstado = member.presenteHoy;
+    const prevFaltas = member.faltasMes;
+
+    // actualización optimista en pantalla
+    member.presenteHoy = presente;
+    if (fechaInput.value.substring(0, 7) === todayStr().substring(0, 7) || true) {
+      if (prevEstado === 'No' && presente !== 'No') member.faltasMes = Math.max(0, member.faltasMes - 1);
+      else if (prevEstado !== 'No' && presente === 'No') member.faltasMes = member.faltasMes + 1;
+    }
+    renderAsistencia();
+
+    try {
+      const res = await apiPost({ action: 'markAttendance', id, fecha: fechaInput.value, presente });
+      if (res.error) throw new Error(res.error);
+    } catch (err) {
+      member.presenteHoy = prevEstado;
+      member.faltasMes = prevFaltas;
+      renderAsistencia();
+      showToast('No se pudo guardar. Intenta de nuevo.', true);
+    }
+  }
+
+  // ============== TAB: MIEMBROS ==============
+  let miembrosFiltro = 'activos';
+
+  document.querySelectorAll('.seg-miembros').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.seg-miembros').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      miembrosFiltro = btn.dataset.filter;
+      renderMiembros();
+    });
+  });
+
+  document.getElementById('refreshMiembros').addEventListener('click', loadMiembrosTab);
+  document.getElementById('btnAgregarMiembro').addEventListener('click', () => openMemberModal(null));
+
+  let miembrosLoaded = false;
+  async function loadMiembrosTab() {
+    const lista = document.getElementById('listaMiembros');
+    lista.innerHTML = '<div class="loading-state">Cargando...</div>';
+    try {
+      const data = await apiGet('allMembers');
+      allMembersCache = data.members || [];
+      miembrosLoaded = true;
+      renderMiembros();
+    } catch (err) {
+      lista.innerHTML = '<div class="empty-state">No se pudo cargar la lista.</div>';
+    }
+  }
+
+  function renderMiembros() {
+    const lista = document.getElementById('listaMiembros');
+    const filtrados = allMembersCache.filter(m => miembrosFiltro === 'activos' ? m.activo : !m.activo);
+    if (filtrados.length === 0) {
+      lista.innerHTML = `<div class="empty-state">No hay miembros ${miembrosFiltro === 'activos' ? 'activos' : 'inactivos'}.</div>`;
+      return;
+    }
+    lista.innerHTML = filtrados.map(m => `
+      <div class="member-card">
+        <div class="member-top">
+          ${renderPhoto(m)}
+          <div class="member-info">
+            <div class="member-name">${m.nombre}</div>
+          </div>
+        </div>
+        <div class="member-extra">
+          <button class="text-btn" data-action="editar" data-id="${m.id}">Editar</button>
+          ${m.activo
+            ? `<button class="text-btn danger" data-action="desactivar" data-id="${m.id}">Desactivar</button>`
+            : `<button class="text-btn positive" data-action="reactivar" data-id="${m.id}">Reactivar</button>`}
+        </div>
+      </div>
+    `).join('');
+
+    lista.querySelectorAll('[data-action="editar"]').forEach(b => b.addEventListener('click', () => {
+      const m = allMembersCache.find(x => x.id === b.dataset.id);
+      openMemberModal(m);
+    }));
+    lista.querySelectorAll('[data-action="desactivar"]').forEach(b => b.addEventListener('click', () => toggleActivo(b.dataset.id, false)));
+    lista.querySelectorAll('[data-action="reactivar"]').forEach(b => b.addEventListener('click', () => toggleActivo(b.dataset.id, true)));
+  }
+
+  async function toggleActivo(id, activo) {
+    try {
+      const res = await apiPost({ action: activo ? 'reactivateMember' : 'deactivateMember', id });
+      if (res.error) throw new Error(res.error);
+      const m = allMembersCache.find(x => x.id === id);
+      if (m) m.activo = activo;
+      renderMiembros();
+      showToast(activo ? 'Miembro reactivado' : 'Miembro desactivado');
+    } catch (err) {
+      showToast('No se pudo actualizar. Intenta de nuevo.', true);
+    }
+  }
+
+  // ===== Modal agregar/editar =====
+  const memberModal = document.getElementById('memberModal');
+  const memberNombre = document.getElementById('memberNombre');
+  const memberFotoPreview = document.getElementById('memberFotoPreview');
+  const memberFotoInput = document.getElementById('memberFotoInput');
+  const memberSaveBtn = document.getElementById('memberSaveBtn');
+
+  function openMemberModal(member) {
+    editingMemberId = member ? member.id : null;
+    pendingPhoto = null;
+    document.getElementById('memberModalTitle').textContent = member ? 'Editar miembro' : 'Agregar miembro';
+    memberNombre.value = member ? member.nombre : '';
+    if (member && member.fotoUrl) {
+      memberFotoPreview.src = member.fotoUrl;
+      memberFotoPreview.textContent = '';
+    } else {
+      memberFotoPreview.removeAttribute('src');
+      memberFotoPreview.textContent = '👤';
+    }
+    memberModal.classList.add('show');
+  }
+
+  document.getElementById('memberCancelBtn').addEventListener('click', () => memberModal.classList.remove('show'));
+
+  memberFotoInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const dataUrl = await resizeImage(file, 600, 0.82);
+      memberFotoPreview.src = dataUrl;
+      memberFotoPreview.textContent = '';
+      const [, base64] = dataUrl.split(',');
+      pendingPhoto = { base64, mimeType: 'image/jpeg' };
+    } catch (err) {
+      showToast('No se pudo procesar la foto.', true);
+    }
+  });
+
+  function resizeImage(file, maxSize, quality) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > height) { if (width > maxSize) { height = Math.round(height * maxSize / width); width = maxSize; } }
+          else { if (height > maxSize) { width = Math.round(width * maxSize / height); height = maxSize; } }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  memberSaveBtn.addEventListener('click', async () => {
+    const nombre = memberNombre.value.trim();
+    if (!nombre) { showToast('Escribe el nombre del miembro.', true); return; }
+    memberSaveBtn.disabled = true;
+    memberSaveBtn.textContent = 'Guardando...';
+    try {
+      const payload = { nombre };
+      if (pendingPhoto) { payload.fotoBase64 = pendingPhoto.base64; payload.mimeType = pendingPhoto.mimeType; }
+
+      let res;
+      if (editingMemberId) {
+        res = await apiPost({ action: 'updateMember', id: editingMemberId, ...payload });
+      } else {
+        res = await apiPost({ action: 'addMember', ...payload });
+      }
+      if (res.error) throw new Error(res.error);
+
+      memberModal.classList.remove('show');
+      showToast(editingMemberId ? 'Miembro actualizado' : 'Miembro agregado');
+      await loadMiembrosTab();
+      loadAsistencia();
+    } catch (err) {
+      showToast('No se pudo guardar. Intenta de nuevo.', true);
+    } finally {
+      memberSaveBtn.disabled = false;
+      memberSaveBtn.textContent = 'Guardar';
+    }
+  });
+
+  // ============== TAB: HISTORIAL ==============
+  let historialModo = 'fecha';
+  document.querySelectorAll('.seg-historial').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.seg-historial').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      historialModo = btn.dataset.mode;
+      document.getElementById('historial-fecha-box').style.display = historialModo === 'fecha' ? 'block' : 'none';
+      document.getElementById('historial-persona-box').style.display = historialModo === 'persona' ? 'block' : 'none';
+    });
+  });
+
+  let historialLoaded = false;
+  async function loadHistorialTab() {
+    if (historialLoaded) return;
+    historialLoaded = true;
+    try {
+      const [datesData, membersData] = await Promise.all([apiGet('dates'), apiGet('allMembers')]);
+      const selectFecha = document.getElementById('selectFecha');
+      const fechas = datesData.fechas || [];
+      selectFecha.innerHTML = fechas.length
+        ? fechas.map(f => `<option value="${f}">${formatFechaBonita(f)}</option>`).join('')
+        : '<option value="">Sin registros aún</option>';
+      if (fechas.length) loadHistorialFecha(fechas[0]);
+      selectFecha.addEventListener('change', () => loadHistorialFecha(selectFecha.value));
+
+      const selectPersona = document.getElementById('selectPersona');
+      const miembros = membersData.members || [];
+      selectPersona.innerHTML = miembros.length
+        ? miembros.map(m => `<option value="${m.id}">${m.nombre}${m.activo ? '' : ' (inactivo)'}</option>`).join('')
+        : '<option value="">Sin miembros aún</option>';
+      if (miembros.length) loadHistorialPersona(miembros[0].id);
+      selectPersona.addEventListener('change', () => loadHistorialPersona(selectPersona.value));
+    } catch (err) {
+      showToast('No se pudo cargar el historial.', true);
+    }
+  }
+
+  async function loadHistorialFecha(fecha) {
+    const box = document.getElementById('listaHistorialFecha');
+    if (!fecha) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="loading-state">Cargando...</div>';
+    const data = await apiGet('historyByDate', { fecha });
+    const registros = data.registros || [];
+    if (!registros.length) { box.innerHTML = '<div class="empty-state">Sin registros para esta fecha.</div>'; return; }
+    box.innerHTML = registros.map(r => `
+      <div class="history-row">
+        <span class="status-icon ${r.presente === 'Sí' ? 'si' : 'no'}">${r.presente === 'Sí' ? '✓' : '✗'}</span>
+        <span>${r.nombre}</span>
+      </div>
+    `).join('');
+  }
+
+  async function loadHistorialPersona(id) {
+    const box = document.getElementById('listaHistorialPersona');
+    if (!id) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="loading-state">Cargando...</div>';
+    const data = await apiGet('historyByMember', { id });
+    const registros = data.registros || [];
+    const totalPresentes = registros.filter(r => r.presente === 'Sí').length;
+    const totalAusencias = registros.filter(r => r.presente === 'No').length;
+
+    let html = `
+      <div class="stats-row">
+        <div class="stat-box"><div class="num">${totalPresentes}</div><div class="label">Presente</div></div>
+        <div class="stat-box"><div class="num">${totalAusencias}</div><div class="label">Ausente</div></div>
+        <div class="stat-box"><div class="num">${data.faltasMes || 0}</div><div class="label">Faltas este mes</div></div>
+      </div>
+    `;
+    if (!registros.length) {
+      html += '<div class="empty-state">Sin registros todavía.</div>';
+    } else {
+      html += registros.slice().reverse().map(r => `
+        <div class="history-row">
+          <span class="status-icon ${r.presente === 'Sí' ? 'si' : 'no'}">${r.presente === 'Sí' ? '✓' : '✗'}</span>
+          <span>${formatFechaBonita(r.fecha)}</span>
+        </div>
+      `).join('');
+    }
+    box.innerHTML = html;
+  }
+
+  // ============== INICIO ==============
+  loadAsistencia();
+</script>
+
+</body>
+</html>
